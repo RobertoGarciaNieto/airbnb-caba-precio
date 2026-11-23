@@ -8,9 +8,19 @@ Cada color significa una sola cosa en el tallo y en la copa:
 """
 import altair as alt
 
+# Paleta de marca de Airbnb (Rausch, Babu, Arches, Hackberry, Foggy), con contraste alto para proyector.
+INK = "#222222"          # texto y títulos
+PRIMARIO = "#008489"     # Babu oscuro (verde azulado de Airbnb): el color "protagonista" de los gráficos
+ACENTO = "#ff5a5f"       # Rausch (rojo coral de Airbnb): lo que queremos destacar
+TEAL = "#00a699"         # Babu: lo positivo
+GRIS = "#d0d0d0"         # contexto, lo que no es protagonista
+# Los gráficos usan una fuente del sistema: así Vega mide los rótulos con la misma fuente con la que los dibuja
+# (con una fuente web que carga tarde, los rótulos de los ejes quedaban cortados).
+FUENTE = "'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+
 ROOM_TYPE = alt.Scale(
     domain=["Entire home/apt", "Private room", "Hotel room", "Shared room"],
-    range=["#3b5b92", "#d1495b", "#edae49", "#8d8d8d"])
+    range=[PRIMARIO, ACENTO, "#484848", "#9e9e9e"])
 
 # Nombres en español de las columnas del modelo (se muestran junto al nombre original).
 COLUMNA_ES = {"accommodates": "Huéspedes", "bedrooms": "Dormitorios", "bathrooms": "Baños",
@@ -24,14 +34,14 @@ COLUMNA_ES = {"accommodates": "Huéspedes", "bedrooms": "Dormitorios", "bathroom
 TIPO_ES = {"Entire home/apt": "Departamento o casa entera", "Private room": "Habitación privada",
            "Hotel room": "Habitación de hotel", "Shared room": "Habitación compartida"}
 
-PILETA = alt.Scale(domain=["Sin pileta", "Con pileta"], range=["#b0b7bf", "#00a6a6"])
+PILETA = alt.Scale(domain=["Sin pileta", "Con pileta"], range=["#bdbdbd", TEAL])
 
 # Error relativo con signo: (predicho - real) / real. Recortado a ±60 % para que la escala no la dominen los extremos.
-ERROR = alt.Scale(domain=[-0.6, 0, 0.6], range=["#5e3c99", "#d9d9d9", "#e66101"], clamp=True)
+ERROR = alt.Scale(domain=[-0.6, 0, 0.6], range=["#008489", "#e0e0e0", "#fc642d"], clamp=True)
 
-NEUTRO = "#6c7a89"
-CLARO = "#cfd5db"
-MARCA = "#111111"   # el caso que carga el usuario
+NEUTRO = "#767676"
+CLARO = "#dddddd"
+MARCA = "#222222"   # el caso que carga el usuario
 
 # Ejes de precio en pesos con separador de miles argentino ($100.000)
 EJE_PESOS = "'$' + replace(format(datum.value, ',.0f'), regexp(',', 'g'), '.')"
@@ -57,11 +67,12 @@ def entero(x):
 
 # Clases fijas para colorear Explorá.
 # Precio: quintiles del precio real de toda CABA (los cortes se calculan en app.py con los datos).
-COLORES_PRECIO = ["#d9f0a3", "#addd8e", "#41ab5d", "#1a7a3c", "#00441b"]
+# Del más barato al más caro: de turquesa claro a azul noche. Ningún extremo se pierde contra el fondo gris del mapa.
+COLORES_PRECIO = ["#cfefec", "#84d3cb", "#00a699", "#00706f", "#003c44"]
 # Acierto: el corte de ±20 % es el error relativo mediano del modelo; mismos colores que el error del Tallo 3.
 CORTES_ERROR = [-0.2, 0.2]
 CLASES_ERROR = ["Pide de menos (más de 20 % abajo)", "Acierta (dentro de ±20 %)", "Pide de más (más de 20 % arriba)"]
-COLORES_ERROR = ["#5e3c99", "#bdbdbd", "#e66101"]
+COLORES_ERROR = ["#008489", "#bdbdbd", "#fc642d"]
 
 
 def clases_precio(cortes):

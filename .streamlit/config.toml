@@ -1,6 +1,12 @@
 [theme]
 base = "light"
-primaryColor = "#3b5b92"
+primaryColor = "#ff5a5f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f7f7f7"
+textColor = "#222222"
+
+[client]
+toolbarMode = "minimal"
 
 [server]
 enableWebsocketCompression = true
